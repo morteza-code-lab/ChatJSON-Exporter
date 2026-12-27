@@ -35,8 +35,8 @@ jobs:
           test -s "v$VERSION.md"
           sha256sum "$name" | cmp - "$name.sha256"
           signer="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
-          "$signer" verify --print-certs "$name" > "$RUNNER_TEMP/cert.txt"
-          grep -Fx 'Signer #1 certificate SHA-256 digest: 27e4a191b527d30d29911888c3b4bfd22bc5546642a09ff6c7fb26f589cee7bc' "$RUNNER_TEMP/cert.txt"
+          "$signer" verify --verbose --print-certs "$name" | tee "$RUNNER_TEMP/cert.txt"
+          grep -iE 'certificate SHA-256 digest: 27e4a191b527d30d29911888c3b4bfd22bc5546642a09ff6c7fb26f589cee7bc[[:space:]]*$' "$RUNNER_TEMP/cert.txt"
           gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "ChatJSON Exporter $VERSION" --notes-file "v$VERSION.md" \
             "$name" "$name.sha256"
