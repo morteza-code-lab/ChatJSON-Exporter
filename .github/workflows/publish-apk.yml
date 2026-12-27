@@ -1,0 +1,42 @@
+name: Publish signed APK
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Existing release version without the v prefix (for example 1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the signed APK and publish to the existing tag
+        working-directory: downloads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          name="ChatJSON-Exporter-$VERSION.apk"
+          test -s "$name"
+          test -s "v$VERSION.md"
+          sha256sum "$name" | cmp - "$name.sha256"
+          signer="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          "$signer" verify --print-certs "$name" > "$RUNNER_TEMP/cert.txt"
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 27e4a191b527d30d29911888c3b4bfd22bc5546642a09ff6c7fb26f589cee7bc' "$RUNNER_TEMP/cert.txt"
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "ChatJSON Exporter $VERSION" --notes-file "v$VERSION.md" \
+            "$name" "$name.sha256"

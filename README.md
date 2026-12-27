@@ -1,5 +1,7 @@
 # ChatJSON Exporter
 
+**[دانلود مستقیم APK نسخهٔ ۱٫۰٫۰](https://github.com/morteza-code-lab/ChatJSON-Exporter/raw/refs/heads/main/downloads/ChatJSON-Exporter-1.0.0.apk)** · [SHA-256](downloads/ChatJSON-Exporter-1.0.0.apk.sha256) · [Releases](https://github.com/morteza-code-lab/ChatJSON-Exporter/releases)
+
 اپلیکیشن رایگان و مستقل برای تبدیل لینک اشتراک عمومی ChatGPT به JSON روی Android 9 و بالاتر. برنامه فارسی و انگلیسی است و بدون ورود به حساب، کلید API، افزونه، روت، پرداخت و تبلیغ کار می‌کند. این پروژه وابسته به OpenAI نیست.
 
 [ساختار JSON](docs/JSON.md) · [نمونهٔ استاندارد](docs/sample.json) · [نمونهٔ خام](docs/sample.raw.json) · [گزیده از صفحهٔ عمومی](docs/public-excerpt.json) · [آزمون‌ها و محدودیت‌ها](docs/LIMITATIONS.md) · [MIT](LICENSE)
@@ -79,3 +81,5 @@ adb shell am start -a android.intent.action.SEND -t text/plain --es android.inte
 The [Android workflow](.github/workflows/android.yml) produces a signed debug APK on pushes to main, pull requests and manual runs. With `CHATJSON_STORE_BASE64` and `CHATJSON_PASSWORD` set in repository secrets, trusted main-branch runs also sign and verify a release. The first secret holds the base64-encoded keystore with alias `chatjson`. Keep private keys and exports out of Git. Artifacts stay in Actions and the workflow does not publish to any store.
 
 Project code is MIT-licensed. AndroidX, Kotlin, Gradle and Gson remain under their respective licenses, including Apache 2.0. jsoup uses the MIT license. Conversation content and trademarks belong to their respective owners.
+
+The separate [Publish signed APK](.github/workflows/publish-apk.yml) workflow runs manually from main. It checks the SHA-256 and signing certificate of the APK in `downloads/` before publishing it and its checksum to an existing version tag. It does not need the private signing key.
