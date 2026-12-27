@@ -1,0 +1,18 @@
+{
+  "title": "اعداد زوج",
+  "userMessageCount": 1,
+  "messages": [
+    {
+      "role": "user",
+      "content": "تابعی برای تشخیص عدد زوج در کاتلین بنویس."
+    },
+    {
+      "role": "assistant",
+      "content": "An integer is even when \\(n \\bmod 2 = 0\\).\n\n```kotlin\nfun even(n: Int) = n % 2 == 0\n```\n",
+      "source": {
+        "markdown": "An integer is even when \\(n \\bmod 2 = 0\\).\n\n```kotlin\nfun even(n: Int) = n % 2 == 0\n```\n",
+        "status": "complete"
+      }
+    }
+  ]
+}

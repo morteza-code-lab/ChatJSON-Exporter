@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "title": "اعداد زوج",
+  "conversation_id": null,
+  "share_id": "11111111-2222-3333-4444-555555555555",
+  "source_url": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+  "created_at": null,
+  "extracted_at": "2026-12-27T20:44:48.374802612Z",
+  "source_format": "mobile",
+  "message_count": 2,
+  "warnings": [],
+  "messages": [
+    {
+      "order": 1,
+      "id": null,
+      "role": "user",
+      "sent_at": null,
+      "model": null,
+      "content": "تابعی برای تشخیص عدد زوج در کاتلین بنویس.",
+      "markdown": null,
+      "code_blocks": null,
+      "links": null,
+      "math": null,
+      "images": null,
+      "attachments": null,
+      "references": null
+    },
+    {
+      "order": 2,
+      "id": null,
+      "role": "assistant",
+      "sent_at": null,
+      "model": null,
+      "content": "An integer is even when \\(n \\bmod 2 = 0\\).\n\n```kotlin\nfun even(n: Int) = n % 2 == 0\n```\n",
+      "markdown": "An integer is even when \\(n \\bmod 2 = 0\\).\n\n```kotlin\nfun even(n: Int) = n % 2 == 0\n```\n",
+      "code_blocks": [
+        {
+          "language": "kotlin",
+          "code": "fun even(n: Int) = n % 2 == 0\n",
+          "closed": true
+        }
+      ],
+      "links": null,
+      "math": [
+        "\\(n \\bmod 2 = 0\\)"
+      ],
+      "images": null,
+      "attachments": null,
+      "references": null
+    }
+  ]
+}
